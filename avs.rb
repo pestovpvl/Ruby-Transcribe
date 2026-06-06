@@ -23,7 +23,6 @@ class FileProcessor
   def create_mp3_file
     # Create folder for output if it doesn't exist
     if @path.nil? || !File.exist?(@path)
-      puts "File #{@path} does not exist."
       return nil
     end
 
