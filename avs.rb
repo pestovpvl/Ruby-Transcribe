@@ -39,9 +39,12 @@ class FileProcessor
 
     if success
       puts "Converted #{@path} to #{file_mp3_path}"
-      puts "Deleting original file #{@path}"
       if File.exist?(@path)
-        File.rename(@path, "handled_#{file_full_name}")
+        dir = File.dirname(@path)
+        timestamp = Time.now.strftime("%Y%m%d%H%M%S")
+        handled_name = File.join(dir, "handled_#{timestamp}_#{file_full_name}")
+        puts "Renaming original file #{@path} to #{handled_name}"
+        File.rename(@path, handled_name)
       end
       return file_mp3_path
     else
