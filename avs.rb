@@ -29,9 +29,12 @@ class FileProcessor
     file_full_name = File.basename(@path)
     file_name = File.basename(@path, ".*")
     file_mp3_name = "#{file_name}.mp3"
-    @folder_name = file_name.gsub(/[^0-9A-Za-z.\-]/, '_')
+    results_folder = "results"
+    Dir.mkdir(results_folder) unless Dir.exist?(results_folder)
+
+    @folder_name = File.join(results_folder, file_name.gsub(/[^0-9A-Za-z.\-]/, '_'))
     file_mp3_path = File.join(@folder_name, file_mp3_name)
-    
+
     Dir.mkdir(@folder_name) unless Dir.exist?(@folder_name)
 
     success = system("ffmpeg -i #{@path} -vn -ar 44100 -ac 2 -b:a 192k #{file_mp3_path}")
