@@ -60,6 +60,5 @@ meeting/
 
 ## Notes
 
-- The script currently contains `binding.pry`, so execution pauses after MP3 conversion unless you continue from the Pry console.
 - Original source files are renamed with a `handled_<timestamp>_` prefix after successful MP3 conversion.
-- Generated folders and transcription files are created next to `avs.rb`.
+- Generated folders and transcription files are created under `results/`.
