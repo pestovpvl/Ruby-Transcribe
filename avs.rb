@@ -10,7 +10,8 @@ abort "OPENAI_API_KEY is missing" if API_KEY.to_s.empty?
 
 class FileProcessor
   def initialize(path)
-    if File.exist?(path) && File.extname(path).downcase != ".rb"
+    video_extensions = [".mp4", ".mov", ".avi", ".mkv", ".flv", ".wmv"]
+    if File.exist?(path) && video_extensions.include?(File.extname(path).downcase)
       @path = path
       @request = Net::HTTP::Post.new(API_URI)
       @request["Authorization"] = "Bearer #{API_KEY}"
@@ -22,7 +23,7 @@ class FileProcessor
 
   def create_mp3_file
     # Create folder for output if it doesn't exist
-    if !File.exist?(@path)
+    if @path.nil? || !File.exist?(@path)
       puts "File #{@path} does not exist."
       return nil
     end
