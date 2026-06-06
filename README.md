@@ -42,7 +42,7 @@ ruby avs.rb
 The script loops over files in the current directory, skips Ruby files and extensionless files, then:
 
 1. Converts each source file to MP3.
-2. Deletes the original source file after successful conversion.
+2. Renames the original source file with a `handled_<timestamp>_` prefix after successful conversion.
 3. Splits the MP3 into 5-minute chunks.
 4. Sends each chunk to OpenAI for transcription.
 5. Appends transcription text to `transcription.txt` inside an output folder named after the original file.
@@ -61,5 +61,5 @@ meeting/
 ## Notes
 
 - The script currently contains `binding.pry`, so execution pauses after MP3 conversion unless you continue from the Pry console.
-- Original source files are deleted after successful MP3 conversion.
+- Original source files are renamed with a `handled_<timestamp>_` prefix after successful MP3 conversion.
 - Generated folders and transcription files are created next to `avs.rb`.
