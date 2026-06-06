@@ -10,8 +10,8 @@ abort "OPENAI_API_KEY is missing" if API_KEY.to_s.empty?
 
 class FileProcessor
   def initialize(path)
-    video_extensions = [".mp4", ".mov", ".avi", ".mkv", ".flv", ".wmv"]
-    if File.exist?(path) && video_extensions.include?(File.extname(path).downcase)
+    media_extensions = [".mp4", ".mov", ".avi", ".mkv", ".flv", ".wmv", ".mp3", ".wav", ".m4a", ".aac", ".flac", ".ogg", ".opus", ".webm"]
+    if File.exist?(path) && media_extensions.include?(File.extname(path).downcase)
       @path = path
       @request = Net::HTTP::Post.new(API_URI)
       @request["Authorization"] = "Bearer #{API_KEY}"
