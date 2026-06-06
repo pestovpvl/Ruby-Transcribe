@@ -16,7 +16,6 @@ class FileProcessor
       @request = Net::HTTP::Post.new(API_URI)
       @request["Authorization"] = "Bearer #{API_KEY}"
     else
-      puts "File #{path} does not exist or is a Ruby script. Skipping."
       @path = nil
     end
   end
@@ -127,5 +126,5 @@ loop do
     end
   end
 
-  sleep 2
+  sleep 10
 end
