@@ -1,4 +1,4 @@
-# Audio Video Summary
+# Audio/Video Transcription
 
 Ruby script for converting local audio/video files to MP3 chunks and transcribing them with the OpenAI Audio Transcriptions API.
 
