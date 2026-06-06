@@ -39,7 +39,7 @@ Put audio or video files in the project directory and run:
 ruby avs.rb
 ```
 
-The script loops over files in the current directory, skips Ruby files and extensionless files, then:
+The script continuously loops over files in the current directory (polling roughly every 2 seconds). Stop it with Ctrl+C. It skips Ruby files and extensionless files, then:
 
 1. Converts each source file to MP3.
 2. Deletes the original source file after successful conversion.
