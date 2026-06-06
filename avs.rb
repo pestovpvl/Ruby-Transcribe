@@ -40,7 +40,9 @@ class FileProcessor
     if success
       puts "Converted #{@path} to #{file_mp3_path}"
       puts "Deleting original file #{@path}"
-      File.delete(@path)
+      if File.exist?(@path)
+        File.rename(@path, "handled_#{file_full_name}")
+      end
       return file_mp3_path
     else
       puts "Failed to convert #{@path}"
@@ -107,10 +109,15 @@ loop do
   Dir.children(".").each do |path|
     next unless File.file?(path)
     next if File.extname(path).downcase == ".rb" || File.extname(path).downcase == ""
+    # next if file name starts with "handled_"
+    if File.basename(path).start_with?("handled_")
+      puts "File #{path} has already been handled. Skipping."
+      next
+    end
 
     file_processor = FileProcessor.new(path)
     mp3_path = file_processor.create_mp3_file
-    binding.pry
+
     if mp3_path
       output_folder = file_processor.split_to_chunks(mp3_path)
       Dir.children(output_folder).each do |chunk|
