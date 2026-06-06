@@ -37,7 +37,7 @@ class FileProcessor
 
     Dir.mkdir(@folder_name) unless Dir.exist?(@folder_name)
 
-    success = system("ffmpeg -i #{@path} -vn -ar 44100 -ac 2 -b:a 192k #{file_mp3_path}")
+    success = system("ffmpeg", "-i", @path, "-vn", "-ar", "44100", "-ac", "2", "-b:a", "192k", file_mp3_path)
 
     if success
       puts "Converted #{@path} to #{file_mp3_path}"
