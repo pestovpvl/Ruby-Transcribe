@@ -109,11 +109,7 @@ loop do
   Dir.children(".").each do |path|
     next unless File.file?(path)
     next if File.extname(path).downcase == ".rb" || File.extname(path).downcase == ""
-    # next if file name starts with "handled_"
-    if File.basename(path).start_with?("handled_")
-      puts "File #{path} has already been handled. Skipping."
-      next
-    end
+    next if path.start_with?("handled_")
 
     file_processor = FileProcessor.new(path)
     mp3_path = file_processor.create_mp3_file
