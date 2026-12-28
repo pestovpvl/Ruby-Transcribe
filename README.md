@@ -7,9 +7,8 @@ Ruby script for converting local audio/video files to MP3 chunks and transcribin
 - Ruby
 - `ffmpeg`
 - OpenAI API key in `OPENAI_API_KEY`
-- Ruby gems:
-  - `ffmpeg`
-  - `pry`
+
+No extra gems are needed: the script uses only the Ruby standard library.
 
 ## Installation
 
@@ -17,12 +16,6 @@ Install system dependency:
 
 ```sh
 brew install ffmpeg
-```
-
-Install Ruby dependencies:
-
-```sh
-gem install ffmpeg pry
 ```
 
 Set your OpenAI API key:
