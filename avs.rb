@@ -1,5 +1,3 @@
-require 'pry'
-require 'ffmpeg'
 require 'net/http'
 require 'uri'
 require 'json'
@@ -60,7 +58,7 @@ class FileProcessor
     chunk_prefix = File.join(@folder_name, "#{file_name}_chunk_")
 
     # Split the MP3 file into 5-minute chunks
-    success = system("ffmpeg -i #{mp3_path} -f segment -segment_time 300 -c copy #{chunk_prefix}%03d.mp3")
+    success = system("ffmpeg", "-i", mp3_path, "-f", "segment", "-segment_time", "300", "-c", "copy", "#{chunk_prefix}%03d.mp3")
     if success
       File.delete(mp3_path) if File.exist?(mp3_path)
       puts "Split #{mp3_path} into chunks in folder #{@folder_name}"
@@ -75,8 +73,9 @@ class FileProcessor
     puts "Transcribing #{chunk}..."
     file_path = File.join(@folder_name, chunk)
     
+    file = File.open(file_path)
     @request.set_form([
-      ["file", File.open(file_path)],
+      ["file", file],
       ["model", "gpt-4o-transcribe"]],
         "multipart/form-data"
     )
@@ -90,6 +89,8 @@ class FileProcessor
     end
 
     JSON.parse(response.body)["text"]
+  ensure
+    file&.close
   end
 
   def text_generate(text)
@@ -121,7 +122,7 @@ loop do
 
     if mp3_path
       output_folder = file_processor.split_to_chunks(mp3_path)
-      Dir.children(output_folder).each do |chunk|
+      Dir.children(output_folder).sort.each do |chunk|
         chunk_text = file_processor.transcribe_chunk(chunk)
         file_processor.text_generate(chunk_text)
       end
